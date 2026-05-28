@@ -2,4 +2,20 @@ class ViewType {
   static const String NATIVE_TAB_BAR = 'NATIVE_TAB_BAR_VIEW';
 
   static const String NATIVE_APP_BAR = 'NATIVE_APP_BAR_VIEW';
+
+  static const String NATIVE_CONTEXT_MENU = 'NATIVE_CONTEXT_MENU_VIEW';
+
+  static const String NATIVE_SEARCH_BAR = 'NATIVE_SEARCH_BAR_VIEW';
+
+  static const String NATIVE_SEGMENTED_CONTROL = 'NATIVE_SEGMENTED_CONTROL_VIEW';
+
+  static const String NATIVE_SWITCH = 'NATIVE_SWITCH_VIEW';
+
+  static const String NATIVE_PAGE_CONTROL = 'NATIVE_PAGE_CONTROL_VIEW';
+
+  static const String NATIVE_PROGRESS_VIEW = 'NATIVE_PROGRESS_VIEW_VIEW';
+
+  static const String NATIVE_ACTIVITY_INDICATOR = 'NATIVE_ACTIVITY_INDICATOR_VIEW';
+
+  static const String NATIVE_TOOLBAR = 'NATIVE_TOOLBAR_VIEW';
 }
