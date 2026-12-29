@@ -28,7 +28,8 @@ class NativeAlertView: NSObject, FlutterPlugin {
             }
             let message = args["message"] as? String
             let cancelText = args["cancelText"] as? String
-            let confirmText = args["confirmText"] as? String
+            // Keep cancel-only alerts intact, but never present an alert with no actions.
+            let confirmText = args["confirmText"] as? String ?? (cancelText == nil ? "Confirm" : nil)
             let isDestructive = args["isDestructive"] as? Bool ?? false
             
             let alert = UIAlertController(
@@ -39,7 +40,7 @@ class NativeAlertView: NSObject, FlutterPlugin {
             
             if let cancelText = cancelText {
                 let cancelAction = UIAlertAction(
-                    title: cancelText ?? "Cancel",
+                    title: cancelText,
                     style: .cancel
                 ) { _ in
                     result(false)
@@ -48,7 +49,7 @@ class NativeAlertView: NSObject, FlutterPlugin {
             }
             if let confirmText = confirmText {
                 let confirmAction = UIAlertAction(
-                    title: confirmText ?? "Confirm",
+                    title: confirmText,
                     style: isDestructive ? .destructive : .default
                 ) { _ in
                     result(true)

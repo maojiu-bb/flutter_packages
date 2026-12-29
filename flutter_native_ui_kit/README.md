@@ -51,6 +51,9 @@ dependencies:
 
 ### NativeAlert
 
+Omit both button titles to show a single “Confirm” action. Pass only
+`cancelText` for a single cancel action that returns `AlertResult.cancel`.
+
 ```dart
 NativeAlert.show(
   title: "Delete Item",
@@ -67,6 +70,9 @@ NativeAlert.show(
 ```
 
 ### NativeActionSheet
+
+`cancelText` defaults to “Cancel”. The callback receives the selected cell
+or `null` on cancellation, including a tap outside the popover on iPad.
 
 ```dart
 NativeActionSheet.show(

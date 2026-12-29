@@ -36,13 +36,13 @@ class NativeActionSheetView: NSObject, FlutterPlugin {
             
             guard let args = call.arguments as? [String: Any],
                   let title = args["title"] as? String,
-                  let cancelText = args["cancelText"] as? String,
                   let cells = args["cells"] as? [[String: Any]]
             else {
                 result(FlutterError(code: "ARGUEMENTS_ERROR", message: "arguement error", details: nil))
                 return
             }
             let message = args["message"] as? String
+            let cancelText = args["cancelText"] as? String ?? "Cancel"
             
             let actionCells: [ActionSheetCell] = cells.map { arg in
                 return ActionSheetCell(
@@ -69,7 +69,7 @@ class NativeActionSheetView: NSObject, FlutterPlugin {
             }
             
             let cancelAction = UIAlertAction(
-                title: cancelText ?? "Cancel",
+                title: cancelText,
                 style: .cancel
             ) { _ in
                 result(nil)
@@ -77,6 +77,12 @@ class NativeActionSheetView: NSObject, FlutterPlugin {
             actionSheet.addAction(cancelAction)
             
             if let topVC = UIApplication.shared.topViewController() {
+                if let popover = actionSheet.popoverPresentationController {
+                    let bounds = topVC.view.bounds
+                    popover.sourceView = topVC.view
+                    popover.sourceRect = CGRect(x: bounds.midX, y: bounds.midY, width: 1, height: 1)
+                    popover.permittedArrowDirections = []
+                }
                 topVC.present(actionSheet, animated: true)
             } else {
                 result(FlutterError(code: "VIEW_CONTROLLER_ERROR", message: "top view controller is not found", details: nil))
