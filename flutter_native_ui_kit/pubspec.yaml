@@ -1,6 +1,6 @@
 name: flutter_native_ui_kit
 description: 'A Flutter plugin providing native iOS UI components including alerts, action sheets, date pickers, search bars, segmented controls, and more.'
-version: 0.0.1
+version: 0.0.2
 repository: https://github.com/maojiu-bb/flutter_packages
 
 environment:

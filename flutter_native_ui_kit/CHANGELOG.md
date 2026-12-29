@@ -1,4 +1,4 @@
-## Unreleased
+## 0.0.2
 
 * Allow `NativeActionSheet.show` to omit `cancelText`. The sheet now uses
   “Cancel” by default and has a popover anchor on iPad.

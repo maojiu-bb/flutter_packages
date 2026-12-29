@@ -37,13 +37,14 @@ A Flutter plugin that provides native iOS UI components, delivering the authenti
 
 ## Installation
 
-Add to your `pubspec.yaml`:
+To use version 0.0.2 directly from GitHub, add the following dependency and run `flutter pub get`.
 
 ```yaml
 dependencies:
   flutter_native_ui_kit:
     git:
       url: https://github.com/maojiu-bb/flutter_packages.git
+      ref: main
       path: flutter_native_ui_kit
 ```
 
